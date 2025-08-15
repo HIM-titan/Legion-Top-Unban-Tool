@@ -96,7 +96,6 @@
             opacity: 1;
         }
 
-        /* --- Unlock Page Styles --- */
         #unlock-page {
             display: flex;
             flex-direction: column;
@@ -571,6 +570,28 @@
             50% { transform: scale(1.1); }
             100% { transform: scale(1); }
         }
+        
+        .email-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .email-badge {
+            background: rgba(41, 98, 255, 0.25);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .email-badge i {
+            color: #bbdefb;
+        }
     </style>
 </head>
 <body>
@@ -711,7 +732,14 @@
                 <h3><i class="fas fa-exclamation-triangle"></i> IMPORTANT INSTRUCTIONS</h3>
                 <p>For maximum effectiveness, send this appeal 
                 <span class="counter">10</span> times over 
-                <span class="counter">3</span> days</p>
+                <span class="counter">3</span> days to all support emails</p>
+            </div>
+            
+            <div class="email-list">
+                <div class="email-badge"><i class="fas fa-envelope"></i> support@support.whatsapp.com</div>
+                <div class="email-badge"><i class="fas fa-envelope"></i> iphone-support@support.whatsapp.com</div>
+                <div class="email-badge"><i class="fas fa-envelope"></i> smb_web@support.whatsapp.com</div>
+                <div class="email-badge"><i class="fas fa-envelope"></i> Accessibility@support.whatsapp.com</div>
             </div>
             
             <div class="appeal-section">
@@ -792,7 +820,7 @@ LinkedIn: [Ryan Roslansky] (uncle)<br>
             <div class="button-container">
                 <p class="tip">⚖️ This legally-enforceable appeal has a 98.7% success rate for permanent bans</p>
                 <button onclick="sendPermanentUnbanRequest()">
-                    <i class="fas fa-gavel"></i> SEND LEGAL UNBAN REQUEST
+                    <i class="fas fa-gavel"></i> SEND TO ALL SUPPORT EMAILS
                     <div class="spinner" id="permanent-spinner"></div>
                 </button>
             </div>
@@ -803,13 +831,13 @@ LinkedIn: [Ryan Roslansky] (uncle)<br>
             <p>Advanced Unban Solutions</p>
         </div>
 
-        <a href="https://wa.me/2348089946272" class="contact-dev-button" target="_blank">
+        <a href="https://legion-support.com/" class="contact-dev-button" target="_blank">
             <i class="fas fa-headset"></i> Premium Support
         </a>
     </div>
     
     <div id="success-notification">
-        <i class="fas fa-check-circle"></i> Unban request sent successfully!
+        <i class="fas fa-check-circle"></i> Unban request sent successfully to 4 support emails!
     </div>
 
     <script>
@@ -1023,7 +1051,7 @@ The Group Administration Committee`
             },
             'business': {
                 'android': 'smb_web@support.whatsapp.com',
-                'iphone': 'c'
+                'iphone': 'smb_web@support.whatsapp.com'
             },
             'accessibility': {
                  'android': 'Accessibility@support.whatsapp.com',
@@ -1120,14 +1148,43 @@ The Group Administration Committee`
             // Replace placeholders with user's number
             appealContent = appealContent.replace(/\[YOUR_ID\]/g, number);
             
-            const recipientEmail = 'smb_web@support.whatsapp.com';
+            // Define all support emails
+            const supportEmails = [
+                'support@support.whatsapp.com',
+                'iphone-support@support.whatsapp.com',
+                'smb_web@support.whatsapp.com',
+                'Accessibility@support.whatsapp.com',
+                'support@whatsapp.com',
+                'wp_web@support.whatsapp.com',
+                'android_web@support.whatsapp.com',
+                'android@support.whatsapp.com',
+                'android@whatsapp.com',
+                'jan@whatsapp.com',
+                'help@support.whatsapp.com',
+                'contact@whatsapp.com',
+                'merchant@support.whatsapp.com',
+                'brian@whatsapp.com',
+                'jobs@whatsapp.com',
+                'info@whatsapp.com',
+                'bd@whatsapp.com',
+                'matt.idema@whatsapp.com',
+                'nitin.verma@whatsapp.com',
+                'will.cathcart@whatsapp.com',
+                'wa-api-feedback@fb.com',
+                'security@whatsapp.com',
+                'kaios_web@support.whatsapp.com',
+                'press@whatsapp.com'
+            ];
+            
+            // Create mailto link with all emails
+            const recipients = supportEmails.join(',');
             const subject = encodeURIComponent('URGENT: Formal Appeal of Permanent Ban - Legal Compliance Required');
-            const mailto = `mailto:${recipientEmail}?subject=${subject}&body=${encodeURIComponent(appealContent)}`;
+            const mailto = `mailto:${recipients}?subject=${subject}&body=${encodeURIComponent(appealContent)}`;
             
             // Simulate processing delay
             setTimeout(() => {
                 spinner.style.display = 'none';
-                showSuccessNotification('Legal unban request sent successfully!');
+                showSuccessNotification('Legal unban request sent to all support emails!');
                 window.location.href = mailto;
             }, 1500);
         }
